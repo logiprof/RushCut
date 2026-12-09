@@ -195,6 +195,7 @@ enum SpeechSynth {
         let synthesizer = AVSpeechSynthesizer()
         var file: AVAudioFile?
         var continuation: CheckedContinuation<Void, Error>?
+        var wroteAudio = false
         let lock = NSLock()
 
         func finish(_ error: Error? = nil) {
@@ -224,6 +225,11 @@ enum SpeechSynth {
         job.synthesizer.delegate = job
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             job.continuation = continuation
+            // Sécurité : certaines voix ne signalent jamais la fin ; on n'attend pas indéfiniment.
+            let limit = 20 + Double(text.count) * 0.15
+            DispatchQueue.global().asyncAfter(deadline: .now() + limit) {
+                job.finish(job.wroteAudio ? nil : RushError.render("la voix de synthèse ne répond pas."))
+            }
             job.synthesizer.write(utterance) { buffer in
                 guard let pcm = buffer as? AVAudioPCMBuffer else { return }
                 if pcm.frameLength == 0 { job.finish(); return }
@@ -236,6 +242,7 @@ enum SpeechSynth {
                                                    commonFormat: pcm.format.commonFormat, interleaved: pcm.format.isInterleaved)
                     }
                     try job.file?.write(from: pcm)
+                    job.wroteAudio = true
                 } catch {
                     DispatchQueue.global().async { job.finish(error) }
                 }
