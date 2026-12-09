@@ -1,0 +1,195 @@
+^D[2K[0/1] Planning build[2K[1/1] Planning build
+Test Suite 'All tests' started at 2026-12-09 19:36:19.003.
+Test Suite 'All tests' passed at 2026-12-09 19:36:19.008.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: x86_64-apple-macos14.0
+◇ Suite "Catalogues" started.
+◇ Suite "Export" started.
+◇ Suite "Géométrie" started.
+◇ Suite "Audio" started.
+◇ Suite "Images clés et vitesse" started.
+◇ Suite "Outils V1" started.
+◇ Suite "Projet de démonstration" started.
+◇ Suite "Sous-titres" started.
+◇ Suite "Bibliothèque de sons" started.
+◇ Suite "Montage" started.
+◇ Suite "Montage V1" started.
+◇ Suite "Sauvegarde des projets" started.
+◇ Suite "Rendu V1" started.
+◇ Suite "Annuler / rétablir" started.
+◇ Test counts() started.
+◇ Suite "Temps exact" started.
+◇ Test fitAndFill() started.
+◇ Test transformMovesAndScales() started.
+◇ Test gainAboveZeroDecibel() started.
+◇ Test speedChangesDuration() started.
+◇ Test interpolation() started.
+◇ Test animationsAreIdentityAtRest() started.
+◇ Test splitShiftsKeyframes() started.
+◇ Test transitionOverlapsMainTrack() started.
+◇ Test settingWithKeyframesCreatesKeyframe() started.
+◇ Test removeRangesClosesGaps() started.
+➜ Test createDemoProject() skipped.
+◇ Suite "Lot V2" started.
+◇ Test groupingSplitsOnSentencesAndPauses() started.
+◇ Test parsesShortVttAndStripsTags() started.
+◇ Test srtRoundTrip() started.
+◇ Test projectSubtitlesReplaceAndExport() started.
+◇ Test speechSynthesisWritesFile() started.
+◇ Test groupingRespectsLength() started.
+◇ Test musicFileIsWritten() started.
+◇ Test effectsRenderAndAreAudible() started.
+◇ Test catalog() started.
+◇ Test detachAudioCreatesLinkedClip() started.
+◇ Test analyzesMedia() started.
+◇ Test rippleDeleteOnMainTrack() started.
+◇ Test overlappingMoveCreatesTrack() started.
+◇ Test markers() started.
+◇ Test lockedTrackIsProtected() started.
+◇ Test textOnTextTrack() started.
+◇ Test splitKeepsSourceContinuity() started.
+◇ Test addMediaAppendsOnMainTrack() started.
+◇ Test reorderOnMainTrack() started.
+◇ Test emptyTracksAreRemoved() started.
+◇ Test audioGoesToAudioTrack() started.
+◇ Test trimToPlayhead() started.
+◇ Test trimIsLimitedByMedia() started.
+◇ Test fadesAreClamped() started.
+◇ Test duplicateAndPaste() started.
+◇ Test detachedAudioFollowsMainTrack() started.
+◇ Test splitLinkedClipsTogether() started.
+◇ Test imageCanBeExtended() started.
+◇ Test effectsAndStickersGetTheirOwnTracks() started.
+◇ Test textStyles() started.
+◇ Test transitionsEverywhere() started.
+◇ Test cropForAspect() started.
+◇ Test catalogThumbnailsRender() started.
+◇ Test damagedFileGivesClearError() started.
+◇ Test oldOrPartialFilesStillOpen() started.
+◇ Test atomicSaveLeavesNoTemporaryFiles() started.
+◇ Test splitAtEdgeDoesNothing() started.
+◇ Test createListDuplicateRename() started.
+◇ Test roundTrip() started.
+◇ Test fiftyOperationsThenFiftyUndos() started.
+◇ Test transitionCrossfadesInExport() started.
+◇ Test redoAfterUndo() started.
+◇ Test coalescesSliderChanges() started.
+◇ Test snappingAndTimecode() started.
+◇ Test arithmetic() started.
+◇ Test framesAreExactTicks() started.
+◇ Test conversions() started.
+✔ Suite "Projet de démonstration" passed after 0.007 seconds.
+◇ Test speedCurveDurationAndExport() started.
+✔ Test transformMovesAndScales() passed after 7.811 seconds.
+✔ Test interpolation() passed after 7.811 seconds.
+✔ Test fitAndFill() passed after 7.811 seconds.
+✔ Test splitShiftsKeyframes() passed after 7.811 seconds.
+✔ Test settingWithKeyframesCreatesKeyframe() passed after 7.811 seconds.
+✔ Test speedChangesDuration() passed after 7.811 seconds.
+✔ Test transitionOverlapsMainTrack() passed after 7.811 seconds.
+✔ Test animationsAreIdentityAtRest() passed after 7.811 seconds.
+✔ Test groupingSplitsOnSentencesAndPauses() passed after 7.811 seconds.
+✔ Test counts() passed after 7.812 seconds.
+✔ Test groupingRespectsLength() passed after 7.811 seconds.
+✔ Test parsesShortVttAndStripsTags() passed after 7.811 seconds.
+✔ Test srtRoundTrip() passed after 7.812 seconds.
+✔ Test projectSubtitlesReplaceAndExport() passed after 7.812 seconds.
+✔ Test removeRangesClosesGaps() passed after 7.812 seconds.
+✔ Test catalog() passed after 7.812 seconds.
+✔ Test detachAudioCreatesLinkedClip() passed after 7.812 seconds.
+✔ Test rippleDeleteOnMainTrack() passed after 7.812 seconds.
+✔ Test overlappingMoveCreatesTrack() passed after 7.812 seconds.
+✔ Test lockedTrackIsProtected() passed after 7.812 seconds.
+✔ Test textOnTextTrack() passed after 7.812 seconds.
+✔ Test splitKeepsSourceContinuity() passed after 7.812 seconds.
+✔ Test addMediaAppendsOnMainTrack() passed after 7.812 seconds.
+✔ Test emptyTracksAreRemoved() passed after 7.812 seconds.
+✔ Test audioGoesToAudioTrack() passed after 7.812 seconds.
+✔ Test reorderOnMainTrack() passed after 7.812 seconds.
+✔ Test trimIsLimitedByMedia() passed after 7.812 seconds.
+✔ Test markers() passed after 7.813 seconds.
+✔ Test fadesAreClamped() passed after 7.812 seconds.
+✔ Test detachedAudioFollowsMainTrack() passed after 7.813 seconds.
+✔ Test trimToPlayhead() passed after 7.813 seconds.
+✔ Test imageCanBeExtended() passed after 7.813 seconds.
+✔ Test effectsAndStickersGetTheirOwnTracks() passed after 7.813 seconds.
+✔ Test transitionsEverywhere() passed after 7.813 seconds.
+✔ Test splitLinkedClipsTogether() passed after 7.813 seconds.
+✔ Test duplicateAndPaste() passed after 7.813 seconds.
+✔ Test textStyles() passed after 7.813 seconds.
+✔ Test oldOrPartialFilesStillOpen() passed after 7.814 seconds.
+✔ Test createListDuplicateRename() passed after 7.814 seconds.
+✔ Test cropForAspect() passed after 7.817 seconds.
+✔ Test damagedFileGivesClearError() passed after 7.814 seconds.
+✔ Test splitAtEdgeDoesNothing() passed after 7.815 seconds.
+✔ Test roundTrip() passed after 7.815 seconds.
+✔ Test atomicSaveLeavesNoTemporaryFiles() passed after 7.815 seconds.
+✔ Test fiftyOperationsThenFiftyUndos() passed after 7.815 seconds.
+✔ Test redoAfterUndo() passed after 7.815 seconds.
+2026-12-09 19:36:27.287 swiftpm-testing-helper[6926:25259] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+✔ Test coalescesSliderChanges() passed after 9.173 seconds.
+✔ Test snappingAndTimecode() passed after 9.185 seconds.
+✔ Test arithmetic() passed after 9.185 seconds.
+✔ Test framesAreExactTicks() passed after 9.186 seconds.
+✔ Test conversions() passed after 9.186 seconds.
+✔ Suite "Géométrie" passed after 9.192 seconds.
+✔ Suite "Images clés et vitesse" passed after 9.192 seconds.
+✔ Suite "Montage" passed after 9.192 seconds.
+✔ Suite "Sauvegarde des projets" passed after 9.192 seconds.
+✔ Suite "Annuler / rétablir" passed after 9.192 seconds.
+✔ Test catalogThumbnailsRender() passed after 9.190 seconds.
+✔ Suite "Temps exact" passed after 9.193 seconds.
+◇ Test everyEffectRenders() started.
+◇ Test zoomKeyframes() started.
+✔ Suite "Montage V1" passed after 9.196 seconds.
+✔ Test everyEffectRenders() passed after 4.520 seconds.
+✔ Test zoomKeyframes() passed after 4.519 seconds.
+◇ Test everyTransitionRenders() started.
+◇ Test silenceDetection() started.
+✔ Test everyTransitionRenders() passed after 1.738 seconds.
+✔ Test silenceDetection() passed after 1.738 seconds.
+◇ Test everyFilterRenders() started.
+◇ Test versionsAreKeptAndCapped() started.
+✔ Test effectsRenderAndAreAudible() passed after 16.151 seconds.
+✔ Test versionsAreKeptAndCapped() passed after 0.700 seconds.
+◇ Test extraExports() started.
+✔ Test everyFilterRenders() passed after 0.705 seconds.
+◇ Test warmFilterWarms() started.
+✔ Test warmFilterWarms() passed after 0.030 seconds.
+◇ Test everyStickerRenders() started.
+✔ Test everyStickerRenders() passed after 0.027 seconds.
+◇ Test chromaKeyRemovesGreen() started.
+✔ Test chromaKeyRemovesGreen() passed after 0.059 seconds.
+◇ Test circleMask() started.
+✔ Test circleMask() passed after 0.027 seconds.
+◇ Test textReveal() started.
+✔ Test textReveal() passed after 0.001 seconds.
+✔ Suite "Catalogues" passed after 16.306 seconds.
+✔ Test analyzesMedia() passed after 17.920 seconds.
+◇ Test rejectsUnsupportedAndCorruptFiles() started.
+✔ Test rejectsUnsupportedAndCorruptFiles() passed after 0.039 seconds.
+◇ Test exportMatchesProject() started.
+✔ Test speechSynthesisWritesFile() passed after 19.842 seconds.
+✔ Suite "Sous-titres" passed after 19.844 seconds.
+✔ Test transitionCrossfadesInExport() passed after 20.777 seconds.
+◇ Test speedExport() started.
+✔ Test speedCurveDurationAndExport() passed after 26.404 seconds.
+◇ Test voiceEffectsStayFinite() started.
+✔ Test voiceEffectsStayFinite() passed after 0.327 seconds.
+◇ Test lutParsing() started.
+✔ Test lutParsing() passed after 0.001 seconds.
+◇ Test sceneDetection() started.
+✔ Test speedExport() passed after 6.584 seconds.
+◇ Test keyframedOpacityAndEffectsInRender() started.
+✔ Test keyframedOpacityAndEffectsInRender() passed after 0.077 seconds.
+✔ Suite "Rendu V1" passed after 27.444 seconds.
+✔ Test extraExports() passed after 11.481 seconds.
+◇ Test reverseVideo() started.
+✔ Test gainAboveZeroDecibel() passed after 27.958 seconds.
+◇ Test duckingLowersMusic() started.
+✔ Test sceneDetection() passed after 2.420 seconds.
+◇ Test beatDetection() started.
+✔ Test exportMatchesProject() passed after 13.865 seconds.
+◇ Test verticalExportKeepsProportions() started.
