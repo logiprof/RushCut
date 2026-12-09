@@ -67,7 +67,7 @@ final class EditorModel: ObservableObject {
             }
         }
     }
-    @Published var useProxies = UserDefaults.standard.bool(forKey: "proxys")
+    @Published var useProxies = UserDefaults.standard.object(forKey: "proxys") as? Bool ?? (ProcessInfo.processInfo.physicalMemory <= 8 << 30)
     @Published var pendingConversion: [URL] = [] { didSet { if !pendingConversion.isEmpty { ffmpegPresented = true } } }
     @Published var ffmpegPresented = false
     @Published var versionsPresented = false
@@ -77,7 +77,7 @@ final class EditorModel: ObservableObject {
     @Published var templatePresented = false
     /// Image fixe affichée à la place de la vidéo (captures d'écran automatiques).
     @Published var stillFrame: CGImage?
-    private var proxiesLoaded = UserDefaults.standard.bool(forKey: "proxys")
+    private var proxiesLoaded = UserDefaults.standard.object(forKey: "proxys") as? Bool ?? (ProcessInfo.processInfo.physicalMemory <= 8 << 30)
     @Published var timelineVisibleWidth: CGFloat = 800
 
     let playback = PlaybackController()

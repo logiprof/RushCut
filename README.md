@@ -3,8 +3,14 @@
 Éditeur vidéo natif pour macOS, inspiré de CapCut : montage sur timeline, textes, audio, export MP4/MOV.
 Tout fonctionne en local, sans compte, sans abonnement et sans filigrane.
 
-- Mac avec puce Apple (M1 ou plus récent)
-- macOS 26 Tahoe ou macOS 27 Golden Gate
+- Mac avec puce Apple (M1 ou plus récent) ; les Mac Intel fonctionnent aussi
+- macOS 15 Sequoia ou plus récent (macOS 26 Tahoe, macOS 27…)
+- 8 Go de mémoire suffisent : sur ces Mac, RushCut active d'office les proxys d'aperçu pour les vidéos 4K
+
+Selon la version de macOS :
+
+- **Sous-titres automatiques** : sous macOS 15, RushCut utilise la reconnaissance vocale classique de macOS (autorisation « Reconnaissance vocale » demandée la première fois) ; sous macOS 26, le nouveau moteur, plus précis.
+- **Assistant de rédaction** : il demande Apple Intelligence de macOS 26. Sous macOS 15, il indique simplement qu'il n'est pas disponible ; tout le reste fonctionne.
 
 ## Installer RushCut
 

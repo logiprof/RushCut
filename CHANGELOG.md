@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 0.3 — Compatibilité macOS 15 Sequoia
+
+- RushCut fonctionne désormais à partir de macOS 15 Sequoia (et non plus seulement macOS 26).
+- Sous macOS 15, les sous-titres automatiques passent par la reconnaissance vocale classique de macOS, sur le Mac, par morceaux d'une minute.
+- L'assistant Apple Intelligence reste réservé à macOS 26 ; sous macOS 15, il affiche un message au lieu de s'ouvrir.
+- Sur les Mac de 8 Go, les proxys d'aperçu sont activés d'office (vidéos 4K plus fluides).
+- Chaque version est vérifiée automatiquement sur un Mac Apple Silicon sous macOS 15 avant d'être publiée.
+
 ## 0.2 — Lot V2 (intelligence sur le Mac)
 
 Livré :

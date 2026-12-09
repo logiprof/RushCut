@@ -18,6 +18,8 @@ jobs:
     # (macOS 26, Xcode 26) et produit une application universelle (Apple Silicon + Intel).
     runs-on: macos-26-intel
     timeout-minutes: 60
+    outputs:
+      version: ${{ steps.app.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -51,10 +53,19 @@ jobs:
           done
 
       - name: Créer l'application
+        id: app
         run: |
-          VERSION="0.2.${{ github.run_number }}"
+          VERSION="0.3.${{ github.run_number }}"
           ./scripts/build-app.sh "$VERSION" "${{ github.run_number }}"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Garder l'application pour les étapes suivantes
+        uses: actions/upload-artifact@v4
+        with:
+          name: RushCut
+          path: dist/RushCut.zip
+          retention-days: 7
 
       - name: Vérifier que l'application démarre
         run: |
@@ -74,14 +85,6 @@ jobs:
           git add -A
           git commit -q -m "Captures de ${{ github.sha }}"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-captures
-
-      - name: Publier la version
-        if: ${{ !contains(github.event.head_commit.message, '[pas de version]') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          NOTES="Version $VERSION de RushCut (lots MVP, V1 et V2). Téléchargez RushCut.zip, ouvrez-le, puis glissez RushCut dans Applications. Voir le README pour la première ouverture et le journal des versions (CHANGELOG.md) pour le détail."
-          gh release create "v$VERSION" dist/RushCut.zip --title "RushCut $VERSION" --notes "$NOTES" --latest
 
       - name: Conserver les journaux en cas d'échec
         if: failure()
@@ -105,3 +108,48 @@ jobs:
         run: |
           grep -hE "^/.*:[0-9]+:[0-9]+: error: " build.log test.log 2>/dev/null | head -40 | \
             sed -E 's#^([^:]+):([0-9]+):([0-9]+): error: (.*)$#::error file=\1,line=\2,col=\3::\4#' || true
+
+  sequoia:
+    # Vérification sur macOS 15 Sequoia (la version minimale prise en charge), sur un Mac Apple Silicon.
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: RushCut
+      - name: Démarrer RushCut sous macOS 15
+        run: |
+          sw_vers
+          uname -m
+          ditto -x -k RushCut.zip dist
+          ./scripts/smoke-test.sh dist/RushCut.app
+          rm -f "$HOME/Library/Application Support/RushCut/session.json"
+          dist/RushCut.app/Contents/MacOS/RushCut --capture /tmp/accueil-sequoia.png > capture.log 2>&1 &
+          sleep 15
+          pkill -x RushCut || true
+          ls -l /tmp/accueil-sequoia.png
+      - name: Garder la capture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capture-sequoia
+          path: /tmp/accueil-sequoia.png
+          if-no-files-found: ignore
+
+  publish:
+    needs: [build, sequoia]
+    if: ${{ !contains(github.event.head_commit.message, '[pas de version]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: RushCut
+      - name: Publier la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          NOTES="Version $VERSION de RushCut, pour macOS 15 Sequoia et plus récent (Mac Apple Silicon ou Intel). Téléchargez RushCut.zip, ouvrez-le, puis glissez RushCut dans Applications. Voir le README pour la première ouverture et le journal des versions (CHANGELOG.md) pour le détail."
+          gh release create "v$VERSION" RushCut.zip --repo "${{ github.repository }}" --title "RushCut $VERSION" --notes "$NOTES" --latest

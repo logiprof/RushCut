@@ -2,7 +2,8 @@ import Foundation
 import AVFoundation
 import Speech
 
-/// Reconnaissance vocale sur le Mac (framework Speech de macOS 26), avec le minutage de chaque mot.
+/// Reconnaissance vocale sur le Mac, avec le minutage de chaque mot.
+/// macOS 26 : nouveau moteur SpeechAnalyzer ; macOS 15 : reconnaissance classique sur l'appareil (SFSpeechRecognizer).
 enum Transcriber {
     enum Failure: LocalizedError {
         case unsupported(String)
@@ -32,6 +33,72 @@ enum Transcriber {
 
     /// Transcrit un fichier audio ; `status` reçoit des messages d'avancement en français.
     static func transcribe(file: URL, language: String, status: @escaping @Sendable (String) -> Void) async throws -> [WordTiming] {
+        if #available(macOS 26, *) {
+            return try await transcribeModern(file: file, language: language, status: status)
+        }
+        return try await transcribeClassic(file: file, language: language, status: status)
+    }
+
+    // MARK: macOS 15 (Sequoia)
+
+    private static func transcribeClassic(file: URL, language: String, status: @escaping @Sendable (String) -> Void) async throws -> [WordTiming] {
+        let authorized: Bool = await withCheckedContinuation { c in
+            SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0 == .authorized) }
+        }
+        guard authorized else {
+            throw RushError.render("RushCut n'a pas accès à la reconnaissance vocale. Autorisez-la dans Réglages Système › Confidentialité et sécurité › Reconnaissance vocale.")
+        }
+        guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: language)) else { throw Failure.unsupported(language) }
+        guard recognizer.isAvailable else { throw RushError.render("la reconnaissance vocale n'est pas disponible pour le moment (activez Siri ou la dictée dans Réglages Système, puis réessayez).") }
+        status("Reconnaissance de la parole…")
+        // La reconnaissance d'un fichier est limitée en durée : on découpe le son en morceaux d'une minute.
+        let asset = AVURLAsset(url: file)
+        let total = try await asset.load(.duration).seconds
+        let chunk = 55.0
+        var words: [WordTiming] = []
+        var start = 0.0
+        while start < total {
+            let length = min(chunk, total - start)
+            let piece = FileManager.default.temporaryDirectory.appendingPathComponent("rushcut-morceau-\(UUID().uuidString).m4a")
+            defer { try? FileManager.default.removeItem(at: piece) }
+            guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else { break }
+            session.timeRange = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600), duration: CMTime(seconds: length, preferredTimescale: 600))
+            try await session.export(to: piece, as: .m4a)
+            status(String(format: "Reconnaissance de la parole… %d %%", Int(start / max(total, 1) * 100)))
+            let request = SFSpeechURLRecognitionRequest(url: piece)
+            request.shouldReportPartialResults = false
+            request.addsPunctuation = true
+            if recognizer.supportsOnDeviceRecognition { request.requiresOnDeviceRecognition = true }
+            let offset = start
+            let segments: [SFTranscriptionSegment] = try await withCheckedThrowingContinuation { c in
+                var finished = false
+                recognizer.recognitionTask(with: request) { result, error in
+                    guard !finished else { return }
+                    if let result, result.isFinal {
+                        finished = true
+                        c.resume(returning: result.bestTranscription.segments)
+                    } else if let error {
+                        finished = true
+                        // Un morceau sans parole renvoie une erreur : on le considère simplement vide.
+                        _ = error
+                        c.resume(returning: [])
+                    }
+                }
+            }
+            for seg in segments {
+                words.append(WordTiming(text: seg.substring, start: RTime(seconds: offset + seg.timestamp),
+                                        end: RTime(seconds: offset + seg.timestamp + max(0.05, seg.duration))))
+            }
+            start += length
+        }
+        guard !words.isEmpty else { throw Failure.nothingRecognized }
+        return words
+    }
+
+    // MARK: macOS 26
+
+    @available(macOS 26, *)
+    private static func transcribeModern(file: URL, language: String, status: @escaping @Sendable (String) -> Void) async throws -> [WordTiming] {
         guard let locale = await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: language)) else {
             throw Failure.unsupported(language)
         }
@@ -54,6 +121,7 @@ enum Transcriber {
         return result
     }
 
+    @available(macOS 26, *)
     private static func collect(_ transcriber: SpeechTranscriber) async throws -> [WordTiming] {
         var words: [WordTiming] = []
         for try await result in transcriber.results {

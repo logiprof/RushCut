@@ -2,7 +2,9 @@ import SwiftUI
 import AppKit
 import AVFoundation
 import Translation
+#if canImport(FoundationModels)
 import FoundationModels
+#endif
 
 // MARK: - Onglet « Auto » de l'inspecteur
 
@@ -482,6 +484,14 @@ struct AssistantSheet: View {
     @State private var request = ""
 
     private var availabilityMessage: String? {
+        guard #available(macOS 26, *) else {
+            return "L'assistant utilise Apple Intelligence de macOS 26 Tahoe. Il sera disponible après la mise à jour de votre Mac."
+        }
+        return Self.modelAvailability()
+    }
+
+    @available(macOS 26, *)
+    private static func modelAvailability() -> String? {
         switch SystemLanguageModel.default.availability {
         case .available: return nil
         case .unavailable(let reason):
@@ -553,18 +563,26 @@ struct AssistantSheet: View {
         let selected = model.singleSelection?.id
         Task {
             defer { working = false }
+            guard #available(macOS 26, *) else { return }
             do {
-                let session = LanguageModelSession(instructions: "Tu aides à publier des vidéos. Réponds en français, de façon concise.")
-                let response = try await session.respond(to: instruction + context)
-                output = response.content
+                let content = try await Self.ask(instruction + context)
+                output = content
                 if replaceSelection, let selected {
-                    let text = response.content.trimmingCharacters(in: .whitespacesAndNewlines)
+                    let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
                     model.updateClip(selected, "Texte réécrit") { $0.text?.string = text }
                 }
             } catch {
                 output = "L'assistant n'a pas pu répondre : \(error.localizedDescription)"
             }
         }
+    }
+}
+
+extension AssistantSheet {
+    @available(macOS 26, *)
+    static func ask(_ prompt: String) async throws -> String {
+        let session = LanguageModelSession(instructions: "Tu aides à publier des vidéos. Réponds en français, de façon concise.")
+        return try await session.respond(to: prompt).content
     }
 }
 

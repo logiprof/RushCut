@@ -22,12 +22,14 @@
 	<string>__VERSION__</string>
 	<key>CFBundleVersion</key>
 	<string>__BUILD__</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>RushCut reconnaît la parole de vos vidéos pour créer les sous-titres, sur votre Mac.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>RushCut utilise le micro pour enregistrer vos voix off.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>RushCut utilise la caméra pour enregistrer des séquences depuis la webcam.</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>26.0</string>
+	<string>15.0</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.video</string>
 	<key>NSHighResolutionCapable</key>
