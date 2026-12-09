@@ -110,9 +110,10 @@ jobs:
             sed -E 's#^([^:]+):([0-9]+):([0-9]+): error: (.*)$#::error file=\1,line=\2,col=\3::\4#' || true
 
   sequoia:
-    # Vérification sur macOS 15 Sequoia (la version minimale prise en charge), sur un Mac Apple Silicon.
+    # Vérification sur macOS 15 Sequoia (la version minimale prise en charge). Les Mac Apple Silicon de GitHub
+    # étant souvent saturés, on utilise un Mac Intel : l'application universelle est la même.
     needs: build
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
