@@ -38,12 +38,13 @@ jobs:
           swift build -c release -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=60 -Xswiftc -Xfrontend -Xswiftc -warn-long-expression-type-checking=1000 2>&1 | tee build.log
 
       - name: Tests
-        timeout-minutes: 15
+        timeout-minutes: 25
         run: |
           set -o pipefail
           swift build --build-tests -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=60 2>&1 | tee test-build.log
           # Terminal simulé : les résultats s'affichent au fil de l'eau (on voit quel test bloque, le cas échéant).
-          script -q /dev/null swift test --skip-build 2>&1 | tee test.log
+          # Tests un par un : sur les petits Mac de GitHub, trop d'exports AVFoundation simultanés finissent par se bloquer.
+          script -q /dev/null swift test --skip-build --no-parallel 2>&1 | tee test.log
 
       - name: Vérifier le lien de téléchargement de FFmpeg
         continue-on-error: true
