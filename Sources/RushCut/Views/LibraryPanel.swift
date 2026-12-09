@@ -222,28 +222,27 @@ struct MediaTile: View {
 struct LibraryTabBar: View {
     @Binding var selection: LibraryTab
 
+    // Grille sans défilement : sous macOS 15, les boutons placés dans un défilement horizontal
+    // ne recevaient pas les clics de la souris.
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 2) {
-                ForEach(LibraryTab.allCases) { tab in
-                    Button { selection = tab } label: {
-                        VStack(spacing: 3) {
-                            Image(systemName: tab.icon).font(.system(size: 15))
-                            Text(tab.label).font(.system(size: 9.5))
-                        }
-                        .frame(minWidth: 52)
-                        .padding(.vertical, 6)
-                        .padding(.horizontal, 2)
-                        .foregroundStyle(selection == tab ? Color.accentColor : Color.secondary)
-                        .background(RoundedRectangle(cornerRadius: 6).fill(selection == tab ? Color.accentColor.opacity(0.15) : Color.clear))
-                        .contentShape(Rectangle())
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 58), spacing: 3)], spacing: 3) {
+            ForEach(LibraryTab.allCases) { tab in
+                Button { selection = tab } label: {
+                    VStack(spacing: 2) {
+                        Image(systemName: tab.icon).font(.system(size: 14))
+                        Text(tab.label).font(.system(size: 9.5)).lineLimit(1).minimumScaleFactor(0.8)
                     }
-                    .buttonStyle(.plain)
-                    .help(tab.label)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 5)
+                    .foregroundStyle(selection == tab ? Color.accentColor : Color.secondary)
+                    .background(RoundedRectangle(cornerRadius: 6).fill(selection == tab ? Color.accentColor.opacity(0.15) : Color.white.opacity(0.03)))
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .help(tab.label)
             }
-            .padding(.horizontal, 6)
-            .padding(.vertical, 6)
         }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 6)
     }
 }

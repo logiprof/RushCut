@@ -202,18 +202,18 @@ struct CategoryChips: View {
     @Binding var selected: String
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                ForEach(categories, id: \.self) { c in
-                    Button(c) { selected = c }
-                        .buttonStyle(.plain)
-                        .font(.caption)
-                        .padding(.horizontal, 9).padding(.vertical, 4)
-                        .background(Capsule().fill(selected == c ? Color.accentColor : Color.white.opacity(0.08)))
-                        .foregroundStyle(selected == c ? Color.white : Color.primary)
-                }
+        // Puces qui passent à la ligne (pas de défilement horizontal : il bloquait les clics sous macOS 15).
+        FlowLayout(spacing: 5) {
+            ForEach(categories, id: \.self) { c in
+                Button(c) { selected = c }
+                    .buttonStyle(.plain)
+                    .font(.caption)
+                    .padding(.horizontal, 9).padding(.vertical, 4)
+                    .background(Capsule().fill(selected == c ? Color.accentColor : Color.white.opacity(0.08)))
+                    .foregroundStyle(selected == c ? Color.white : Color.primary)
+                    .contentShape(Capsule())
             }
-            .padding(.horizontal, 10)
         }
+        .padding(.horizontal, 10)
     }
 }

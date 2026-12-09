@@ -2,6 +2,8 @@
 
 ## 0.3 — Compatibilité macOS 15 Sequoia
 
+- Correction : sous macOS 15, les onglets de la bibliothèque (Médias, Audio, Texte, Sous-titres, Autocollants, Effets, Transitions, Filtres) et les catégories d'effets, de filtres et de transitions ne réagissaient pas au clic. Ils sont maintenant disposés sur deux lignes, sans défilement, et tous visibles.
+
 - RushCut fonctionne désormais à partir de macOS 15 Sequoia (et non plus seulement macOS 26).
 - Sous macOS 15, les sous-titres automatiques passent par la reconnaissance vocale classique de macOS, sur le Mac, par morceaux d'une minute.
 - L'assistant Apple Intelligence reste réservé à macOS 26 ; sous macOS 15, il affiche un message au lieu de s'ouvrir.
