@@ -3,7 +3,7 @@ import Testing
 import CoreGraphics
 @testable import RushCut
 
-@Suite("Montage V1")
+@Suite("Montage V1", .timeLimit(.minutes(3)))
 struct EditingV1Tests {
     @Test func effectsAndStickersGetTheirOwnTracks() {
         var (p, video, _, _) = Project.sample()

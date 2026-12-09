@@ -3,7 +3,7 @@ import CoreMedia
 import Testing
 @testable import RushCut
 
-@Suite("Temps exact")
+@Suite("Temps exact", .timeLimit(.minutes(3)))
 struct RTimeTests {
     @Test func framesAreExactTicks() {
         #expect(RTime.frame(fps: 24).ticks == 2_500)
@@ -38,7 +38,7 @@ struct RTimeTests {
     }
 }
 
-@Suite("Géométrie")
+@Suite("Géométrie", .timeLimit(.minutes(3)))
 struct GeometryTests {
     @Test func fitAndFill() {
         let canvas = CGSize(width: 1920, height: 1080)
@@ -69,7 +69,7 @@ struct GeometryTests {
     }
 }
 
-@Suite("Montage")
+@Suite("Montage", .timeLimit(.minutes(3)))
 struct EditingTests {
     @Test func addMediaAppendsOnMainTrack() {
         var (p, video, image, _) = Project.sample()
@@ -280,7 +280,7 @@ struct EditingTests {
     }
 }
 
-@Suite("Annuler / rétablir")
+@Suite("Annuler / rétablir", .timeLimit(.minutes(3)))
 struct UndoTests {
     @Test func fiftyOperationsThenFiftyUndos() {
         var (p, video, image, audio) = Project.sample()

@@ -41,7 +41,9 @@ jobs:
         timeout-minutes: 15
         run: |
           set -o pipefail
-          swift test -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=60 2>&1 | tee test.log
+          swift build --build-tests -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=60 2>&1 | tee test-build.log
+          # Terminal simulé : les résultats s'affichent au fil de l'eau (on voit quel test bloque, le cas échéant).
+          script -q /dev/null swift test --skip-build 2>&1 | tee test.log
 
       - name: Vérifier le lien de téléchargement de FFmpeg
         continue-on-error: true

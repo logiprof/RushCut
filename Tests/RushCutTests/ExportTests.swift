@@ -4,7 +4,7 @@ import Testing
 @testable import RushCut
 
 /// Tests de bout en bout : vrais fichiers, vraie composition, vrai export, lecture du fichier produit.
-@Suite("Export", .serialized)
+@Suite("Export", .serialized, .timeLimit(.minutes(3)))
 struct ExportTests {
     private func importMedia(_ url: URL, into project: inout Project) async throws -> UUID {
         let media = try await MediaAnalyzer.analyze(url: url)

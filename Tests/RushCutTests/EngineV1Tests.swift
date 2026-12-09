@@ -35,7 +35,7 @@ enum Pixels {
     }
 }
 
-@Suite("Images clés et vitesse")
+@Suite("Images clés et vitesse", .timeLimit(.minutes(3)))
 struct KeyframeTests {
     @Test func interpolation() {
         var clip = Clip()
@@ -114,7 +114,7 @@ struct KeyframeTests {
     }
 }
 
-@Suite("Catalogues", .serialized)
+@Suite("Catalogues", .serialized, .timeLimit(.minutes(3)))
 struct CatalogTests {
     let size = CGSize(width: 160, height: 90)
 
@@ -219,7 +219,7 @@ struct CatalogTests {
     }
 }
 
-@Suite("Rendu V1", .serialized)
+@Suite("Rendu V1", .serialized, .timeLimit(.minutes(3)))
 struct RenderV1Tests {
     @Test func transitionCrossfadesInExport() async throws {
         let dir = TestMedia.tempDirectory()

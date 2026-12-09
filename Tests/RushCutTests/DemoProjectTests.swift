@@ -8,7 +8,7 @@ import Testing
 
 /// Crée un projet de démonstration (médias générés + montage) quand RUSHCUT_DEMO_DIR est défini.
 /// Sert à la compilation automatique pour faire des captures d'écran de l'application réelle.
-@Suite("Projet de démonstration")
+@Suite("Projet de démonstration", .timeLimit(.minutes(3)))
 struct DemoProjectTests {
     @Test(.enabled(if: ProcessInfo.processInfo.environment["RUSHCUT_DEMO_DIR"] != nil))
     func createDemoProject() async throws {

@@ -4,7 +4,7 @@ import CoreImage
 import Testing
 @testable import RushCut
 
-@Suite("Lot V2", .serialized)
+@Suite("Lot V2", .serialized, .timeLimit(.minutes(3)))
 struct V2Tests {
     private func importMedia(_ url: URL, into project: inout Project) async throws -> UUID {
         let media = try await MediaAnalyzer.analyze(url: url)

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import RushCut
 
-@Suite("Sous-titres")
+@Suite("Sous-titres", .timeLimit(.minutes(3)))
 struct SubtitleTests {
     private func w(_ text: String, _ a: Double, _ b: Double) -> WordTiming { WordTiming(text: text, start: RTime(seconds: a), end: RTime(seconds: b)) }
 

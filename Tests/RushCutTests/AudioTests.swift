@@ -28,7 +28,7 @@ enum AudioProbe {
     }
 }
 
-@Suite("Audio", .serialized)
+@Suite("Audio", .serialized, .timeLimit(.minutes(3)))
 struct AudioTests {
     private func importMedia(_ url: URL, into project: inout Project) async throws -> UUID {
         let media = try await MediaAnalyzer.analyze(url: url)
@@ -113,7 +113,7 @@ struct AudioTests {
     }
 }
 
-@Suite("Bibliothèque de sons")
+@Suite("Bibliothèque de sons", .timeLimit(.minutes(3)))
 struct SoundLibraryTests {
     @Test func catalog() {
         #expect(SoundLibrary.all.filter { $0.kind == .music }.count == 10)

@@ -3,7 +3,7 @@ import AVFoundation
 import Testing
 @testable import RushCut
 
-@Suite("Outils V1", .serialized)
+@Suite("Outils V1", .serialized, .timeLimit(.minutes(3)))
 struct ToolsTests {
     private func importMedia(_ url: URL, into project: inout Project) async throws -> UUID {
         let media = try await MediaAnalyzer.analyze(url: url)

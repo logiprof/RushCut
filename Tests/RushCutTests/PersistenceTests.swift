@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import RushCut
 
-@Suite("Sauvegarde des projets")
+@Suite("Sauvegarde des projets", .timeLimit(.minutes(3)))
 struct PersistenceTests {
     @Test func roundTrip() throws {
         let dir = TestMedia.tempDirectory()
